@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prompt Engineering Playground</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <div class="logo">
+          <span class="logo-icon" aria-hidden="true"></span>
+          <div>
+            <h1>Prompt Engineering Playground</h1>
+            <p class="tagline">Choose a pattern, enter your topic, get a generated prompt.</p>
+          </div>
+        </div>
+      </header>
+
+      <main class="main">
+        <section class="card card-input">
+          <h2>
+            <span class="icon" aria-hidden="true">&#9998;</span>
+            Input
+          </h2>
+          <label class="label" for="task">Your basic prompt</label>
+          <textarea
+            id="task"
+            class="textarea"
+            placeholder="e.g. Explain CNN"
+            rows="5"
+          ></textarea>
+          <p class="help">
+            You write a basic prompt. The playground generates ❌ Weak, ✅ Better, and 🚀 Advanced versions.
+          </p>
+
+          <div class="actions">
+            <button id="generateBtn" class="btn btn-primary">Generate prompts</button>
+            <button id="clearBtn" class="btn btn-secondary">Clear</button>
+          </div>
+          <div id="errorBox" class="error hidden"></div>
+        </section>
+
+        <section class="card card-output">
+          <div class="card-header">
+            <h2>
+              <span class="icon" aria-hidden="true">&#128203;</span>
+              Generated prompt
+            </h2>
+            <button id="copyAdvanced" class="btn btn-small" disabled>Copy</button>
+          </div>
+          <pre id="advancedOutput" class="output"></pre>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <p>Prompt Engineering Playground — local use. Add your own templates in <code>common/prompts.py</code>.</p>
+      </footer>
+    </div>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
